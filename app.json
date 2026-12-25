@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Bridge repair",
+    "slug": "bridge-repair",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#ffdf6b",
+    "platforms": ["android", "web"],
+    "android": {
+      "package": "com.deshibyte.bridgerepair",
+      "allowBackup": false,
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "plugins": [
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
+      ["expo-build-properties", { "android": { "enableMinifyInReleaseBuilds": true, "enableShrinkResourcesInReleaseBuilds": true } }],
+      ["expo-splash-screen", { "backgroundColor": "#ffdf6b" }],
+      "expo-font",
+      "expo-status-bar"
+    ]
+  }
+}

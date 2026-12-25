@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge repair</title>
+<meta name="claude:search" content="Playable mock-up of a children's puzzle screen for an Android phone. The player drags cut shapes into the gap in a stone bridge, and a flower cart rolls across when it is whole. New bridges are made for each date. Other screens: choosing a child by badge, a leader board of best weeks, and a parent screen. Sunny midday river scene with bright glazed pieces, no words inside the game. Also known as a tangram or shape-fitting puzzle.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link href="kit.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ground:#ffdf6b;--ink:#15393d;--on-ink:#fff6d2;--lattice:#f5cb45;--drop:#e3b32c;--sky:#8fdcd6;
+--sun:#fff;--sun-core:#ffd034;--arc:#fff;--btn:#fff;--btn-edge:#3b9a9a;--btn-ink:#15595d}
+</style>
+</head>
+<body>
+<main>
+<svg class="lattice" aria-hidden="true"></svg>
+<div class="phone"><div class="screen"><svg id="game" role="group" aria-label="Bridge repair puzzle"></svg><svg id="board" class="away" role="group" aria-label="Leader board"></svg><svg id="players" class="away" role="group" aria-label="Who is playing"></svg><div id="parents" class="away" role="group" aria-label="Parent screen"></div></div></div>
+<section class="note">
+<div class="switch" role="group" aria-label="Screen">
+<button type="button" id="go-players" data-go="players" aria-pressed="false">Who is playing</button>
+<button type="button" id="go-play" data-go="play" aria-pressed="true">Game</button>
+<button type="button" id="go-leaders" data-go="leaders" aria-pressed="false">Leader board</button>
+<button type="button" id="go-parents" data-go="parents" aria-pressed="false">Parents</button>
+</div>
+<div data-view="players" hidden>
+<h1>Who is playing?</h1>
+<p>The app opens here. A child taps their badge and carries on where they stopped today. Every child has an arch of the bridge.</p>
+<dl>
+<div><dt>Adding a child</dt><dd>The plus opens the badge maker. The child picks a colour and a pattern, so nobody types a name. Two children cannot have the same badge.</dd></div>
+<div><dt>Up to four children</dt><dd>Each one has their own stars, weeks and place in today's puzzles.</dd></div>
+<div><dt>For parents</dt><dd>The padlock leads to the parent screen.</dd></div>
+</dl>
+<fieldset class="levels"><legend>Try each state</legend>
+<button type="button" data-fresh="0" aria-pressed="true"><b>Family of three</b><span>Sample children</span></button>
+<button type="button" data-fresh="1" aria-pressed="false"><b>First time</b><span>Opens the badge maker</span></button>
+</fieldset>
+</div>
+<div data-view="parents" hidden>
+<h1>Parent screen</h1>
+<p>A sum keeps young children out. Type the answer to go in. This is the only screen with words to translate.</p>
+<dl>
+<div><dt>Sounds</dt><dd>One switch turns off the water, wind and small natural sounds. There is no music.</dd></div>
+<div><dt>Erasing</dt><dd>A parent can erase one child or everyone, and the app always asks first.</dd></div>
+<div><dt>Privacy policy</dt><dd>It opens inside the app, so it works offline. The same text goes on your website for Google Play, with your contact address.</dd></div>
+</dl>
+<fieldset class="levels"><legend>In a hurry?</legend>
+<button type="button" data-open="1" aria-pressed="false"><b>Skip the sum</b><span>Go straight in</span></button>
+</fieldset>
+<p class="small">The stars are samples.</p>
+</div>
+<div data-view="play">
+<h1>Bridge repair</h1>
+<p>A cart of flowers is waiting, but the bridge is broken. The child fits the shapes into the gap and the cart rolls across.</p>
+<dl>
+<div><dt>Practises</dt><dd>Spatial thinking: comparing, turning and joining shapes.</dd></div>
+<div><dt>When it goes wrong</dt><dd>A piece that does not fit slides back to the bench. Nothing is lost and there is no timer.</dd></div>
+<div><dt>New every day</dt><dd>Each date makes nine new bridges, from Easy to Hard. When the last one is done, the sun sets.</dd></div>
+</dl>
+<fieldset class="day"><legend>See another day</legend>
+<button type="button" id="day-before" data-day="-1" aria-label="Day before"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17"/></svg></button>
+<output id="day" aria-live="polite"></output>
+<button type="button" id="day-after" data-day="1" aria-label="Day after"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17"/></svg></button>
+</fieldset>
+<fieldset class="levels"><legend>Try each level</legend>
+<button type="button" data-level="0"><b>Easy</b><span>Three pieces</span></button>
+<button type="button" data-level="1"><b>Medium</b><span>Four pieces</span></button>
+<button type="button" data-level="2"><b>Hard</b><span>Five pieces, tap to turn them</span></button>
+</fieldset>
+<p class="small">Playable mock-up. The sound starts after your first tap.</p>
+</div>
+<div data-view="leaders" hidden>
+<h1>Leader board</h1>
+<p>Children collect stars for repairing bridges and try to beat their own best week. Every Monday starts a new week.</p>
+<dl>
+<div><dt>Earning stars</dt><dd>An Easy puzzle gives 1 star, Medium 2 and Hard 3. Each puzzle counts once, so a day is worth 18 stars at most and playing for hours gives no advantage.</dd></div>
+<div><dt>Two boards</dt><dd>The calendar shows the child's last ten weeks, best first. Every week has a page with its own pattern. The house shows children who share this phone, with today's nine puzzles.</dd></div>
+<div><dt>Keeping children safe</dt><dd>Everything stays on the phone, with no names, photos, accounts or chat.</dd></div>
+</dl>
+<fieldset class="levels"><legend>Try each state</legend>
+<button type="button" data-fresh="0" aria-pressed="true"><b>After ten weeks</b><span>Sample scores</span></button>
+<button type="button" data-fresh="1" aria-pressed="false"><b>First week</b><span>What a new child sees</span></button>
+</fieldset>
+<p class="small">Solve puzzles in the game and your stars are added.</p>
+</div>
+</section>
+</main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script src="kit.js"></script>
+<script src="board.js"></script>
+<script src="screens.js"></script>
+<script src="sound.js"></script>
+<script>
+{
+Sound.mix = { water: .55, wind: .3 };
+// The bridge deck is 6 by 2 units. Each day cuts new gaps and new pieces for it.
+const U = 43, X = 71, Y = 312;
+const PAINT = [['#ef5a4c', '#c33b30'], ['#14919b', '#0b6c75'], ['#7c56b8', '#5b3a92'], ['#ffb92e', '#dd920c'], ['#e74f8a', '#ba2f66'], ['#3d86dd', '#2763ad'], ['#5fae3f', '#428129']];
+
+const turn = (p, k) => { for (let i = 0; i < k; i++) p = p.map(([x, y]) => [-y, x]); return p; };
+const box = p => { const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) }; };
+const key = p => { const b = box(p); return p.map(([x, y]) => (x - b.x) + ',' + (y - b.y)).sort().join(' '); };
+const middle = p => { const b = box(p); return [b.x + b.w / 2, b.y + b.h / 2]; };
+
+// ---------- making the puzzles ----------
+const area = p => Math.abs(p.reduce((s, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return s + x * b - a * y; }, 0)) / 2;
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+const sharpest = p => Math.min(...p.map(([x, y], i) => {
+  const [a, b] = p[(i + 1) % p.length], [c, d] = p[(i + p.length - 1) % p.length];
+  const t = Math.abs(Math.atan2(b - y, a - x) - Math.atan2(d - y, c - x));
+  return Math.min(t, 2 * Math.PI - t);
+}));
+// The same name for a piece whichever way it is turned
+const kind = p => [0, 1, 2, 3].map(k => key(turn(p, k))).sort()[0];
+
+// Cut a piece in two along a straight line between two grid points on its edge
+function cut(p, r) {
+  const edge = p.flatMap(([x, y], i) => {
+    const [a, b] = p[(i + 1) % p.length], n = gcd(Math.abs(a - x), Math.abs(b - y));
+    return Array.from({ length: n }, (_, k) => ({ at: [x + (a - x) / n * k, y + (b - y) / n * k], corner: !k }));
+  });
+  const [i, j] = [r.int(0, edge.length - 1), r.int(0, edge.length - 1)].sort((a, b) => a - b);
+  if (i === j) return null;
+  const halves = [edge.slice(i, j + 1), [...edge.slice(j), ...edge.slice(0, i + 1)]]
+    .map(h => h.filter((q, n) => q.corner || !n || n === h.length - 1).map(q => q.at));
+  return halves.every(h => h.length > 2 && area(h) >= 1 && sharpest(h) > .44) ? halves : null;
+}
+
+// Rows of pieces on the bench
+const benchScale = (shapes, hard) => hard && shapes.some(p => box(p).w > 2) ? .65 : .82;
+function benchRows(shapes, hard) {
+  const SC = benchScale(shapes, hard);
+  const rows = [[]];
+  let used = 0;
+  shapes.forEach((p, i) => {
+    const b = box(p), w = (hard ? Math.max(b.w, b.h) : b.w) * U * SC;
+    if (used + w > 336 && rows[rows.length - 1].length) { rows.push([]); used = 0; }
+    rows[rows.length - 1].push({ p, i, w }); used += w + 12;
+  });
+  return rows;
+}
+
+function tryBridge(r, level) {
+  const W = r.int(level ? 5 : 4, 6), want = 3 + level, hard = level === 2;
+  let done = [], loose = [[[0, 0], [W, 0], [W, 2], [0, 2]]];
+  if (hard && r.int(0, 4) === 0) {
+    // Two L shapes that lock together, at one end of the gap
+    const right = r.int(0, 1), ls = [[[0, 0], [2, 0], [2, 1], [1, 1], [1, 2], [0, 2]], [[2, 0], [3, 0], [3, 2], [1, 2], [1, 1], [2, 1]]];
+    done = ls.map(p => p.map(([x, y]) => [x + (right ? W - 3 : 0), y]));
+    loose = [[[right ? 0 : 3, 0], [right ? W - 3 : W, 0], [right ? W - 3 : W, 2], [right ? 0 : 3, 2]]];
+  }
+  for (let n = 0; done.length + loose.length < want; n++) {
+    if (n > 40) return null;
+    const i = r.int(0, loose.length - 1), two = cut(loose[i], r);
+    if (two) loose.splice(i, 1, ...two);
+  }
+  const shapes = [...done, ...loose], names = shapes.map(kind);
+  const same = Math.max(...names.map(n => names.filter(m => m === n).length));
+  const slanted = shapes.some(p => p.some(([x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return a !== x && b !== y; }));
+  if (!slanted || same > (level ? 2 : 1)) return null;
+  if (loose.some(p => p.length > (level ? 5 : 4))) return null;
+  if (hard && shapes.some(p => box(p).w > 3)) return null;
+  const order = r.shuffle(shapes);
+  if (benchRows(order, hard).length > 2) return null;
+  return {
+    W, left: r.int(0, 6 - W), shapes: order,
+    turns: order.map(p => { const ks = [1, 2, 3].filter(k => key(turn(p, k)) !== key(p)); return hard && ks.length ? r.pick(ks) : 0; }),
+    paint: r.shuffle(PAINT), name: [W, ...shapes.map(p => p.map(q => q.join()).sort().join(' ')).sort()].join('|')
+  };
+}
+// Eight different bridges to choose from for one date and level
+function choices(day, level) {
+  const r = dayRandom('bridge', day, level), list = [];
+  while (list.length < 8) {
+    const b = tryBridge(r, level);
+    if (b && !list.some(o => o.name === b.name)) list.push(b);
+  }
+  return list;
+}
+// The three to play: ones that could not have come up in the six days before
+function plan(day, level) {
+  const recent = new Set([1, 2, 3, 4, 5, 6].flatMap(n => choices(day - n, level).map(b => b.name)));
+  const list = choices(day, level);
+  return [...list.filter(b => !recent.has(b.name)), ...list.filter(b => recent.has(b.name))].slice(0, 3);
+}
+
+// Corners in pixels round the middle of the piece's box; "inset" pulls them in for the carved line.
+const outline = (p, inset = 0) => {
+  const [mx, my] = middle(p), n = p.length;
+  let turnsLeft = 0; p.forEach(([x, y], i) => { const [a, b] = p[(i + 1) % n]; turnsLeft += x * b - a * y; });
+  const q = turnsLeft < 0 ? [...p].reverse() : p;
+  return q.map(([x, y], i) => {
+    const [ax, ay] = q[(i + n - 1) % n], [bx, by] = q[(i + 1) % n];
+    const e1 = Math.hypot(x - ax, y - ay), e2 = Math.hypot(bx - x, by - y);
+    const n1 = [-(y - ay) / e1, (x - ax) / e1], n2 = [-(by - y) / e2, (bx - x) / e2];
+    const d = 1 + n1[0] * n2[0] + n1[1] * n2[1];
+    return ((x - mx) * U + (n1[0] + n2[0]) / d * inset).toFixed(1) + ',' + ((y - my) * U + (n1[1] + n2[1]) / d * inset).toFixed(1);
+  }).join(' ');
+};
+
+const bush = (x, y, s, c, l) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="${c}" d="M-46 0C-60 -22 -40 -40 -26 -36C-22 -58 12 -62 20 -42C42 -46 56 -20 44 0Z"/><path fill="${l}" d="M-38 -8C-46 -22 -34 -32 -22 -29C-18 -46 4 -50 12 -38C-4 -38 -14 -30 -16 -18C-26 -22 -36 -18 -38 -8Z"/></g>`;
+const reeds = (x, y) => [-14, -5, 4, 13].map((a, i) => `<path fill="${i % 2 ? '#3f9150' : '#2f7a45'}" d="M${x + a - 3} ${y}Q${x + a} ${y - 24} ${x + a * 1.9} ${y - 44 - i % 2 * 12}Q${x + a + 6} ${y - 22} ${x + a + 4} ${y}Z"/>`).join('');
+const bricks = Array.from({ length: 5 }, (_, r) => Array.from({ length: 12 }, (_, c) => `<rect x="${44 + c * 28 - r % 2 * 14}" y="${400 + r * 18}" width="25" height="15" rx="3" fill="${(r * 5 + c * 3) % 4 ? '#f3d79c' : '#e8c27c'}"/>`).join('')).join('');
+
+// The flower cart
+const wheel = '<circle r="13" fill="#5f2d1a"/><circle r="9.5" fill="#ffdf6b"/>' + [0, 45, 90, 135].map(a => `<path stroke="#5f2d1a" stroke-width="2.6" transform="rotate(${a})" d="M-10 0H10"/>`).join('') + '<circle r="3.2" fill="#5f2d1a"/>';
+const CART = `
+    <g transform="translate(0 -34)">${[[-20, -8, '#e74f8a'], [-7, -17, '#fff'], [8, -13, '#ef5a4c'], [20, -6, '#fff'], [-13, 0, '#ffb92e'], [3, -2, '#e74f8a'], [14, 2, '#ffb92e']].map(([a, b, c]) => petals(a - 6, b + 7, 2, 12, 5, '#3f9150') + petals(a, b, 7, 11, 5, c) + `<circle cx="${a}" cy="${b}" r="3" fill="#ffdf6b"/>`).join('')}</g>
+    <path fill="#9c4a2a" d="M-32 -34H32L26 -10H-26Z"/><path fill="#7d3519" d="M-30 -24H30L26 -10H-26Z"/><path stroke="#9c4a2a" stroke-width="5" stroke-linecap="round" d="M30 -28L44 -33"/>
+    <g class="w1" transform="translate(-15 -13)">${wheel}</g><g class="w2" transform="translate(15 -13)">${wheel}</g>`;
+
+const scene = `
+<defs>
+<linearGradient id="noon" x1="0" y1="-60" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3fb9c4"/><stop offset="1" stop-color="#d4f4e2"/></linearGradient>
+<linearGradient id="river" x1="0" y1="440" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1a7fa0"/><stop offset="1" stop-color="#35a9c4"/></linearGradient>
+<clipPath id="pier"><path d="M50 398H350V600H318C318 520 280 432 200 432C120 432 82 520 82 600H50Z"/></clipPath>
+</defs>
+<rect x="-600" y="-400" width="1600" height="900" fill="url(#noon)"/>
+<path fill="#a9dcc4" d="M-600 220C-300 150 -120 230 0 196C90 170 150 208 220 200C300 190 350 150 440 186C560 230 700 150 1000 210V600H-600Z"/>
+<path fill="#7cc29a" d="M-600 262C-260 220 -80 268 40 244C140 226 220 262 300 246C400 226 600 280 1000 240V600H-600Z"/>
+${cypress(118, 262, 50, '#57a682', '#458e72', '#5b5a45')}${cypress(136, 264, 66, '#57a682', '#458e72', '#5b5a45')}${cypress(272, 262, 58, '#57a682', '#458e72', '#5b5a45')}
+<path fill="#5cae6f" d="M-600 300C-200 280 60 296 200 290C340 284 600 300 1000 292V600H-600Z"/>
+<rect x="60" y="312" width="280" height="300" fill="#2f8f7a"/>
+<rect x="60" y="440" width="280" height="180" fill="url(#river)"/>
+<g clip-path="url(#pier)"><rect x="40" y="390" width="320" height="220" fill="#cf9f55"/>${bricks}</g>
+<path fill="none" stroke="#b98643" stroke-width="16" d="M82 604C82 520 120 432 200 432C280 432 318 520 318 604"/>
+<path fill="none" stroke="#ffe9b8" stroke-width="11" stroke-dasharray="17 4" d="M82 604C82 520 120 432 200 432C280 432 318 520 318 604"/>
+<path fill="#6d8c46" d="M-600 312H71V400H78V560H-600ZM1000 312H329V400H322V560H1000Z"/>
+<path fill="#5a7539" d="M44 312H71V400H78V560H40C52 480 36 400 44 312ZM356 312H329V400H322V560H360C348 480 364 400 356 312Z"/>
+<path fill="#8ecb5b" d="M-600 304H71V318C40 326 20 316 -20 324C-200 318 -400 330 -600 318ZM1000 304H329V318C360 326 380 316 420 324C600 318 800 330 1000 318Z"/>
+<path fill="#35a9c4" d="M-600 560C-200 540 40 560 90 548H310C360 560 600 540 1000 560V1200H-600Z"/>
+<path fill="none" stroke="#9fe0e6" stroke-width="5" stroke-linecap="round" d="M140 520H186M214 536H262M110 556H150M250 566H300M-10 590H30M374 584H420"/>
+${reeds(24, 580)}${reeds(380, 582)}
+${bush(-10, 308, .7, '#3f9150', '#6bbd62')}${bush(408, 308, .8, '#3f9150', '#6bbd62')}
+`;
+
+function start(g) {
+  const today = plan(g.day, g.level)[g.round], { shapes } = today, hard = g.level === 2;
+  const W = today.W * U, H = 2 * U, L = X + today.left * U;
+  // Sound stone on each side of the gap
+  let stone = '';
+  for (let c = 0; c < 6; c++) if (c < today.left || c >= today.left + today.W) {
+    stone += `<rect x="${X + c * U - 1}" y="304" width="${U + 2}" height="${H + 17}" fill="#cf9f55"/>` + [0, 1, 2, 3, 4].map(r => (r % 2 ? [[1, 9], [12, 19], [33, 9]] : [[1, 19.5], [22.5, 19.5]])
+      .map(([x, w], i) => `<rect x="${X + c * U + x}" y="${Y + 4 + r * 18}" width="${w}" height="15" rx="3" fill="${(r + c + i) % 3 ? '#f3d79c' : '#e8c27c'}"/>`).join('')).join('') + `<rect x="${X + c * U - 2}" y="304" width="${U + 4}" height="9" fill="#ffe9b8"/>`;
+  }
+  el('g', { 'aria-hidden': 'true' }, g.play, stone);
+  el('g', { 'aria-hidden': 'true' }, g.play, `<rect x="${L}" y="${Y}" width="${W}" height="${H}" fill="#7a4d1f"/><path fill="#5f3a14" d="M${L} ${Y}H${L + W}V${Y + 9}H${L + 7}V${Y + H}H${L}Z"/>
+    <rect x="${L - 6}" y="${Y + H}" width="${W + 12}" height="9" rx="3" fill="#ffe9b8"/><rect x="${L - 9}" y="${Y}" width="9" height="${H + 9}" rx="3" fill="#ffe9b8"/><rect x="${L + W}" y="${Y}" width="9" height="${H + 9}" rx="3" fill="#ffe9b8"/>`);
+
+  let chosen = null;
+  const holes = shapes.map((p, i) => {
+    const [mx, my] = middle(p), x = L + mx * U, y = Y + my * U;
+    const h = el('g', { transform: `translate(${x} ${y})` }, g.play, `<polygon points="${outline(p)}" fill="transparent"/><polygon points="${outline(p, 3.5)}" fill="none" stroke="#ffe9b8" stroke-width="2.5" stroke-dasharray="7 6"/>`);
+    const o = { h, x, y, key: key(p), full: false };
+    press(h, `Gap ${i + 1} in the bridge`, () => { if (chosen && !o.full) settle(chosen, o); });
+    return o;
+  });
+  const road = el('g', { opacity: 0, class: 'still' }, g.play, `<rect x="${L - 2}" y="304" width="${W + 4}" height="10" fill="#ffe9b8"/><rect x="${L - 2}" y="311" width="${W + 4}" height="3" fill="#cf9f55"/>`);
+
+  // The waiting cart
+  const cart = el('g', { class: 'still' }, g.play, CART);
+  place(cart, 33, 304);
+  const w1 = cart.querySelector('.w1'), w2 = cart.querySelector('.w2');
+
+  // Bench with the loose pieces, laid out in centred rows
+  const tray = el('g', { class: 'tray' }, g.play);
+  el('rect', { x: 14, y: 560, width: 372, height: 184, rx: 26, fill: '#8a4a22' }, tray);
+  el('rect', { x: 14, y: 550, width: 372, height: 184, rx: 26, fill: '#f0b56b' }, tray);
+  el('path', { d: 'M30 612H370M30 673H370', stroke: '#dd9a4a', 'stroke-width': 4, 'stroke-linecap': 'round' }, tray);
+
+  const rows = benchRows(shapes, hard), SC = benchScale(shapes, hard);
+  rows.forEach((row, r) => {
+    let x = 200 - (row.reduce((a, o) => a + o.w, 0) + 12 * (row.length - 1)) / 2;
+    for (const o of row) { add(o, x + o.w / 2, rows.length === 1 ? 642 : 599 + r * 86); x += o.w + 12; }
+  });
+
+  function add(o, hx, hy) {
+    const [c, d] = today.paint[o.i], n = el('g', {}, g.play);
+    n.home = { x: hx, y: hy, s: SC };
+    n.shape = turn(o.p, today.turns[o.i]);
+    const paint = () => {
+      n.innerHTML = `<polygon points="${outline(n.shape, -8)}" fill="transparent"/><polygon points="${outline(n.shape)}" fill="${d}" stroke="${d}" stroke-width="1"/><polygon points="${outline(n.shape, 3)}" fill="${c}"/><polygon points="${outline(n.shape, 9)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.5"/><polygon class="pick" points="${outline(n.shape, -4)}" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" opacity="${chosen === n ? 1 : 0}"/>`;
+    };
+    paint();
+    place(n, hx, hy, SC);
+    draggable(n, `Piece ${o.i + 1}` + (hard ? ', tap to turn' : ''), {
+      tap: async () => {
+        if (chosen !== n) choose(n); else if (!hard) return choose(null);
+        if (!hard || n.locked) return;
+        n.locked = true;
+        await glide(n, { r: 90 }, 200);
+        n.shape = turn(n.shape, 1); paint(); place(n, n.at.x, n.at.y, n.at.s, 0);
+        n.locked = false;
+      },
+      drop: () => {
+        const o = holes.filter(o => !o.full).map(o => [Math.hypot(o.x - n.at.x, o.y - n.at.y) + (o.key === key(n.shape) ? 0 : 14), o]).sort((a, b) => a[0] - b[0])[0];
+        o && o[0] < 50 ? settle(n, o[1]) : glide(n, n.home);
+      }
+    });
+    n.classList.add('piece');
+  }
+  function choose(n) {
+    if (chosen) chosen.querySelector('.pick').setAttribute('opacity', 0);
+    chosen = n;
+    if (n) n.querySelector('.pick').setAttribute('opacity', 1);
+  }
+  async function settle(n, o) {
+    if (g.busy || n.locked) return;
+    const run = g.run;
+    if (o.key !== key(n.shape)) {
+      n.locked = true;
+      await glide(n, { x: o.x, y: o.y, s: 1 }, 160);
+      sound('wrong');
+      await shake(n); await glide(n, n.home, 320);
+      n.locked = false;
+      say('That piece does not fit there');
+      return;
+    }
+    choose(null); o.full = true; lock(n); o.h.remove();
+    await glide(n, { x: o.x, y: o.y, s: 1 }, 160);
+    sound('stone');
+    if (run === g.run && holes.every(o => o.full)) g.solved();
+  }
+  g.holes = holes;
+  g.cross = async () => {
+    const run = g.run;
+    road.setAttribute('opacity', 1);
+    sound('cart', .8);
+    g.play.append(cart);
+    await tween(2200, k => {
+      const x = mix(33, 366, k), a = (x - 33) / 13 * 57.3;
+      place(cart, x, 304);
+      w1.setAttribute('transform', `translate(-15 -13) rotate(${a})`); w2.setAttribute('transform', `translate(15 -13) rotate(${a})`);
+    });
+    return run;
+  };
+}
+
+function demo(g) {
+  const list = [...g.play.querySelectorAll('.piece')].filter(n => !n.locked);
+  for (const n of list) {
+    const o = g.holes.find(o => !o.full && o.key === key(n.shape));
+    if (o) return g.show([[n.home.x, 720], [n.home.x, n.home.y, 'tap'], [o.x, o.y, 'drag'], [o.x, o.y, 'tap']]);
+  }
+  const n = list[0];
+  if (n) g.show([[n.home.x, 720], [n.home.x, n.home.y, 'tap'], [n.home.x, n.home.y, 'tap']]);
+}
+
+window.plan = plan;
+const g = Game({ app: true, edge: 'star', family: sampleFamily, order: 2, scene, start, demo, cheer: ['#e74f8a', '#fff', '#ffb92e', '#7c56b8'], solvedAt: [200, 300], onSolved: g => g.cross() });
+
+// ---------- leader board: a stepped stone bridge over the river ----------
+const pier = (x, y, i) => {
+  const w = 122, rows = Math.ceil((412 - y) / 18);
+  let s = `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${412 - y}" fill="#cf9f55"/>`;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < (r % 2 ? 5 : 4); c++) {
+    const left = r % 2 ? c * 30.5 - 15 : c * 30.5, a = Math.max(left, 0), z = Math.min(left + 30.5, w), h = Math.min(15, 412 - y - r * 18 - 2);
+    if (h > 3) s += `<rect x="${x - w / 2 + a + 1.5}" y="${y + r * 18 + 2}" width="${z - a - 3}" height="${h}" rx="3" fill="${(r * 5 + c * 3 + i) % 4 ? '#f3d79c' : '#e8c27c'}"/>`;
+  }
+  const pot = (a, c) => petals(x + a, y - 12, 7, 11, 5, c) + `<circle cx="${x + a}" cy="${y - 12}" r="3" fill="#ffdf6b"/>`;
+  return s + `<rect x="${x - w / 2 - 3}" y="${y - 6}" width="${w + 6}" height="11" rx="4" fill="#ffe9b8"/>${pot(-46, '#ef5a4c')}${pot(46, '#fff')}`;
+};
+const board = Board({
+  g, edge: 'star', ink: '#15393d', podium: pier,
+  scene: `<rect x="-600" y="-400" width="1600" height="900" fill="url(#noon)"/>
+    <path fill="#a9dcc4" d="M-600 250C-300 180 -120 260 0 226C90 200 150 238 220 230C300 220 350 180 440 216C560 260 700 180 1000 240V600H-600Z"/>
+    <path fill="#7cc29a" d="M-600 312C-260 270 -80 318 40 294C140 276 220 312 300 296C400 276 600 330 1000 290V600H-600Z"/>
+    ${cypress(134, 316, 60, '#57a682', '#458e72', '#5b5a45')}${cypress(270, 316, 74, '#57a682', '#458e72', '#5b5a45')}${cypress(288, 318, 52, '#57a682', '#458e72', '#5b5a45')}
+    <path fill="#5cae6f" d="M-600 364C-200 344 60 360 200 354C340 348 600 364 1000 356V600H-600Z"/>
+    <rect x="-600" y="404" width="1600" height="900" fill="#2794b4"/><path fill="#1a7fa0" d="M-600 404H1000V416H-600Z"/>
+    <path fill="none" stroke="#6cc9d8" stroke-width="5" stroke-linecap="round" d="M-30 500H12M392 546H440M-40 640H6M394 690H430M120 752H176M250 758H300"/>${reeds(-6, 424)}${reeds(408, 424)}`,
+  row: (me, h) => `<rect x="-184" y="${-h / 2 + 4}" width="368" height="${h}" rx="13" fill="#0f6783"/><rect x="-184" y="${-h / 2}" width="368" height="${h}" rx="13" fill="${me ? '#ffdf6b' : '#fff6dc'}"/>`
+});
+
+// ---------- who is playing: a bridge with an arch for each child ----------
+const wall = (() => {
+  let t = '<rect x="14" y="204" width="372" height="436" fill="#cf9f55"/>';
+  for (let r = 0; r < 24; r++) for (let c = 0; c < 13; c++) {
+    const x = Math.max(14 + c * 31 - r % 2 * 15.5, 14), z = Math.min(14 + (c + 1) * 31 - r % 2 * 15.5, 386);
+    if (z - x > 5) t += `<rect x="${x + 1.5}" y="${208 + r * 18}" width="${z - x - 3}" height="15" rx="3" fill="${(r * 5 + c * 3) % 4 ? '#f3d79c' : '#e8c27c'}"/>`;
+  }
+  const flower = (x, c) => petals(x, 190, 7, 12, 5.5, c) + `<circle cx="${x}" cy="190" r="3.2" fill="#ffdf6b"/>`;
+  return t + `<rect x="6" y="198" width="388" height="13" rx="5" fill="#ffe9b8"/><rect x="10" y="415" width="380" height="11" rx="4" fill="#ffe9b8"/>${flower(34, '#ef5a4c')}${flower(62, '#fff')}${flower(90, '#e74f8a')}<g transform="translate(316 199)">${CART}</g>`;
+})();
+Screens({
+  g, board, edge: 'star', structure: wall,
+  spots: [{ x: 108, y: 330 }, { x: 292, y: 330 }, { x: 108, y: 546 }, { x: 292, y: 546 }],
+  stand: (x, y) => { const d = `M${x - 66} ${y + 78}V${y - 12}A66 66 0 0 1 ${x + 66} ${y - 12}V${y + 78}Z`; return `<path d="${d}" fill="none" stroke="#b98643" stroke-width="17"/><path d="${d}" fill="none" stroke="#ffe9b8" stroke-width="12" stroke-dasharray="18 4"/><path d="${d}" fill="#1c8c93"/><path fill="#14747b" d="M${x - 66} ${y + 78}V${y - 12}A66 66 0 0 1 ${x} ${y - 78}A78 78 0 0 0 ${x - 50} ${y - 4}V${y + 78}Z"/>`; },
+  scene: `<rect x="-600" y="-400" width="1600" height="1100" fill="url(#noon)"/>
+    <circle cx="92" cy="104" r="62" fill="url(#sunGlow)"/><polygon points="${star(92, 104, 34)}" fill="var(--sun)"/><circle cx="92" cy="104" r="22" fill="var(--sun-core)"/>
+    <path fill="#a9dcc4" d="M-600 330C-300 250 -120 350 0 306C90 280 150 318 220 310C300 300 350 260 440 296C560 340 700 260 1000 320V800H-600Z"/>
+    <path fill="#7cc29a" d="M-600 452C-260 400 -80 468 40 440C140 420 220 460 300 444C400 420 600 480 1000 436V800H-600Z"/>
+    <path fill="#5cae6f" d="M-600 566C-200 540 60 560 200 552C340 546 600 566 1000 556V800H-600Z"/>
+    <rect x="-600" y="628" width="1600" height="900" fill="#2794b4"/><path fill="#1a7fa0" d="M-600 628H1000V640H-600Z"/>
+    <path fill="none" stroke="#6cc9d8" stroke-width="5" stroke-linecap="round" d="M40 676H96M250 668H290M150 712H214M322 720H372M-20 744H40"/>${reeds(4, 652)}${reeds(396, 652)}`
+});
+}
+</script>
+</body>
+</html>
